@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pegada · o que rola perto de você em SP</title>
+<meta name="description" content="Shows, samba, festas, feiras e rolês grátis em São Paulo, hoje e no fim de semana.">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:title" content="Pegada · o que rola perto de você em SP">
+<meta property="og:description" content="Shows, samba, festas, feiras e rolês grátis em São Paulo.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="#feed" class="logo">pegada<span>.</span></a>
+  <button class="pill" id="btn-perto" type="button">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    <span id="perto-label">Perto de mim</span>
+  </button>
+</header>
+
+<main>
+  <section id="view-feed" class="view" aria-label="Feed de eventos">
+    <div class="feed" id="feed"></div>
+  </section>
+
+  <section id="view-lista" class="view" aria-label="Lista de eventos" hidden>
+    <div class="lista-top">
+      <label class="busca">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <span class="sr">Buscar</span>
+        <input id="busca" type="search" placeholder="Samba, grátis, Pinheiros…" autocomplete="off">
+      </label>
+      <div class="chips" id="chips-quando" role="group" aria-label="Quando"></div>
+      <div class="chips" id="chips-cat" role="group" aria-label="Categoria"></div>
+    </div>
+    <ul class="lista" id="lista"></ul>
+    <a class="cta-divulgar" href="#divulgar">
+      <span><b>Tem um bar ou faz eventos?</b><small>Divulgue de graça em 1 minuto</small></span>
+      <span aria-hidden="true" class="plus">+</span>
+    </a>
+  </section>
+
+  <section id="view-mapa" class="view" aria-label="Mapa de eventos" hidden>
+    <div id="mapa"></div>
+    <div id="mapa-card" class="mapa-card" hidden></div>
+  </section>
+
+  <section id="view-divulgar" class="view" aria-label="Divulgar evento" hidden>
+    <form id="form-divulgar" class="form">
+      <h1>Divulgar evento</h1>
+      <p class="sub">Bar, casa de show, coletivo ou produtor: mande seu evento e ele entra no Pegada depois de uma conferida rápida.</p>
+      <label>O que vai rolar<input name="titulo" required maxlength="90" placeholder="Show ao vivo + Chopp em dobro"></label>
+      <label>Nome do lugar<input name="local" required maxlength="80" placeholder="Bar do Zé"></label>
+      <label>Endereço<input name="endereco" required maxlength="120" placeholder="Rua, número, bairro"></label>
+      <div class="row">
+        <label>Dia<input name="dia" type="date" required></label>
+        <label>Hora<input name="hora" type="time" required></label>
+      </div>
+      <label>Entrada<input name="preco" maxlength="60" placeholder="Grátis, ou R$ 20"></label>
+      <label>Instagram ou link do evento<input name="link" maxlength="200" placeholder="@seubar ou https://…"></label>
+      <label>Seu WhatsApp<input name="contato" type="tel" maxlength="20" placeholder="(11) 9…"></label>
+      <button class="btn" type="submit">Enviar evento</button>
+      <p class="sub" id="divulgar-msg" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<nav class="nav" aria-label="Navegação principal">
+  <a href="#feed" data-tab="feed">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Feed
+  </a>
+  <a href="#lista" data-tab="lista">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/></svg>Lista
+  </a>
+  <a href="#mapa" data-tab="mapa">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Mapa
+  </a>
+</nav>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="app.js" defer></script>
+</body>
+</html>
